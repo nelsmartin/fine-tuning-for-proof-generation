@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "num_test_theorems": 2,
+    "exact_match_count": 0,
+    "exact_match_rate": 0.0,
+    "avg_sequence_similarity": 0.1712,
+    "avg_token_precision": 0.3182,
+    "avg_token_recall": 0.1167,
+    "avg_token_f1": 0.1708
+  },
+  "per_theorem": [
+    {
+      "name": "lw_0094",
+      "type": "Eq (instHSub.hSub (instHAdd.hAdd 4 (instHDiv.hDiv (instHMul.hMul 3 4) 2)) 2) 8",
+      "reference": "Mathlib.Meta.NormNum.isNat_eq_true\n  (Mathlib.Meta.NormNum.isNat_natSub\n    (Mathlib.Meta.NormNum.isNat_add (Eq.refl instHAdd.hAdd) (Mathlib.Meta.NormNum.isNat_ofNat Nat (Eq.refl 4))\n      (Mathlib.Meta.NormNum.isNat_natDiv\n        (Mathlib.Meta.NormNum.isNat_mul (Eq.refl instHMul.hMul) (Mathlib.Meta.NormNum.isNat_ofNat Nat (Eq.refl 3))\n          (Mathlib.Meta.NormNum.isNat_ofNat Nat (Eq.refl 4)) (Eq.refl 12))\n        (Mathlib.Meta.NormNum.isNat_ofNat Nat (Eq.refl 2)) (Eq.refl 6))\n      (Eq.refl 10))\n    (Mathlib.Meta.NormNum.isNat_ofNat Nat (Eq.refl 2)) (Eq.refl 8))\n  (Mathlib.Meta.NormNum.isNat_ofNat Nat (Eq.refl 8))",
+      "generated": "fun {n} => of_eq_true (eq_self n)",
+      "exact_match": false,
+      "sequence_similarity": 0.0091,
+      "token_precision": 0.0,
+      "token_recall": 0.0,
+      "token_f1": 0.0
+    },
+    {
+      "name": "lw_0019",
+      "type": "\u2200 (x y : Real), Eq x y \u2192 Eq (instHSub.hSub x y) 0",
+      "reference": "fun x y h =>\n  Eq.mpr (id (congrArg (fun _a => Eq (instHSub.hSub _a y) 0) h))\n    (Eq.mpr (id (congrArg (fun _a => Eq _a 0) (sub_self y))) (Eq.refl 0))",
+      "generated": "fun x y hx => of_eq_true (eq_self_iff_true (instHSub.hSub x y) 0)",
+      "exact_match": false,
+      "sequence_similarity": 0.3333,
+      "token_precision": 0.6364,
+      "token_recall": 0.2333,
+      "token_f1": 0.3415
+    }
+  ]
+}

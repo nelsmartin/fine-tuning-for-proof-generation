@@ -8,3 +8,18 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Model weights / training artifacts
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+lora_model/
+lora_minif2f/
+lora_leanworkbook/
+merged/
+outputs/
+outputs_minif2f/
+outputs_leanworkbook/

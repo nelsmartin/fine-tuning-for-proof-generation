@@ -3,7 +3,7 @@
 
   Usage: lake env lean --run extract_theorems.lean [pp.all] Module1 Module2 ...
 
-  Outputs a JSON array of {"name", "type", "proof_term"} objects to stdout.
+  Outputs a JSON array of {"name", "type", "proof_term", "module"} objects to stdout.
   Diagnostics go to stderr so they don't pollute the JSON.
 -/
 import Lean
@@ -54,10 +54,12 @@ unsafe def main (args : List String) : IO Unit := do
             try
               let typeFmt ← Meta.MetaM.run' (Meta.ppExpr thm.type)
               let proofFmt ← Meta.MetaM.run' (Meta.ppExpr thm.value)
+              let modName := env.header.moduleNames[idx.toNat]!
               out := out.push <| Json.mkObj [
                 ("name", .str (toString name)),
                 ("type", .str (toString typeFmt)),
-                ("proof_term", .str (toString proofFmt))
+                ("proof_term", .str (toString proofFmt)),
+                ("module", .str (toString modName))
               ]
             catch _ => pure ()
     return out

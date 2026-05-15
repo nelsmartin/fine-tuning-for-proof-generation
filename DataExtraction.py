@@ -30,7 +30,7 @@ def extract_theorems(repo: str, pp_all: bool = True) -> list[dict]:
         pp_all: Use Lean's ``pp.all`` for fully explicit kernel-level output.
 
     Returns:
-        List of dicts with keys ``name``, ``type``, ``proof_term``.
+        List of dicts with keys ``name``, ``type``, ``proof_term``, ``module``.
     """
     tmp_dir = None
     try:
